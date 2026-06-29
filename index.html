@@ -31,6 +31,174 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
+    /* ── Products Section ───────────────────────────────── */
+    .products-section { padding: 88px 0 80px; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-header .heading-xl em { font-style: normal; color: var(--orange); }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .hp-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--cream-300);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .hp-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .hp-card__visual { position: relative; height: 260px; overflow: hidden; background: var(--cream-200); }
+    .hp-card__img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform 500ms ease; }
+    .hp-card:hover .hp-card__img { transform: scale(1.05); }
+    .hp-card__badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      background: var(--brown-800); color: var(--gold);
+      font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px;
+    }
+    .hp-card__body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .hp-card__name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--brown-800); }
+    .hp-card__desc { font-size: .875rem; line-height: 1.6; color: var(--text-muted); }
+    .hp-card__macros {
+      display: flex; gap: 18px; padding: 12px 0;
+      border-top: 1px solid var(--cream-300); border-bottom: 1px solid var(--cream-300);
+    }
+    .hp-card__macro { display: flex; flex-direction: column; gap: 2px; }
+    .hp-card__macro-val { font-size: 1rem; font-weight: 800; color: var(--brown-800); }
+    .hp-card__macro-key { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .hp-card__bottom { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 4px; }
+    .hp-card__price { font-size: 1.35rem; font-weight: 800; color: var(--brown-800); }
+    .hp-card__price sub { font-size: .7rem; font-weight: 600; vertical-align: super; }
+
+    /* ── Benefits Section ───────────────────────────────── */
+    .benefits-section { background: var(--cream-200); padding: 80px 0; border-top: 1px solid var(--cream-300); border-bottom: 1px solid var(--cream-300); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 52px; }
+    .benefit-card {
+      text-align: center; padding: 36px 24px;
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); border: 1px solid var(--cream-300);
+    }
+    .benefit-card__icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--brown-800), var(--brown-600));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; color: var(--gold);
+    }
+    .benefit-card__title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--brown-800); margin-bottom: 10px; }
+    .benefit-card__text { font-size: .875rem; line-height: 1.65; color: var(--text-muted); }
+
+    /* ── Stats Banner ───────────────────────────────────── */
+    .stats-banner { background: linear-gradient(135deg, var(--brown-900), var(--brown-700)); padding: 52px 0; }
+    .stats-banner__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { text-align: center; padding: 20px; border-right: 1px solid rgba(255,255,255,.1); }
+    .stat-item:last-child { border-right: none; }
+    .stat-item__val { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem); font-weight: 900; color: var(--white); }
+    .stat-item__val span { color: var(--gold); }
+    .stat-item__key { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 6px; }
+
+    /* ── Testimonials ───────────────────────────────────── */
+    .testimonials-section { padding: 88px 0 80px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+    .tcard {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 30px 26px; box-shadow: var(--shadow-sm); border: 1px solid var(--cream-300);
+    }
+    .tcard__stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .tcard__stars span { color: var(--gold); font-size: 17px; }
+    .tcard__quote { font-size: .95rem; line-height: 1.75; color: var(--brown-700); font-style: italic; margin-bottom: 22px; }
+    .tcard__author { display: flex; align-items: center; gap: 12px; }
+    .tcard__avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brown-800), var(--brown-600));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .tcard__name { font-size: 14px; font-weight: 600; color: var(--brown-800); }
+    .tcard__role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── Coming Soon ────────────────────────────────────── */
+    .coming-section {
+      background: linear-gradient(135deg, var(--brown-900) 0%, var(--brown-700) 100%);
+      padding: 88px 0; position: relative; overflow: hidden;
+    }
+    .coming-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .coming-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; position: relative; }
+    .coming-content__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3);
+      color: var(--gold-lt); font-size: 11px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 22px;
+    }
+    .coming-content__title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3rem); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 18px; }
+    .coming-content__title em { font-style: normal; color: var(--gold); }
+    .coming-content__sub { font-size: 1rem; line-height: 1.7; color: rgba(255,255,255,.65); margin-bottom: 32px; max-width: 420px; }
+    .coming-cookies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .coming-cookie {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-md); padding: 18px 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .coming-cookie__icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.25);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .coming-cookie__name { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.9); }
+    .coming-cookie__tag { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
+
+    /* ── Wholesale CTA ──────────────────────────────────── */
+    .wholesale-cta { padding: 88px 0; background: var(--cream-100); }
+    .wholesale-cta__inner {
+      background: linear-gradient(135deg, var(--cream-200), var(--cream-100));
+      border: 1px solid var(--cream-300); border-radius: var(--radius-xl);
+      padding: 64px 56px; display: grid; grid-template-columns: 1fr auto; gap: 48px;
+      align-items: center; box-shadow: var(--shadow-md);
+    }
+    .wholesale-cta__title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.4rem); font-weight: 900; color: var(--brown-800); margin-bottom: 14px; }
+    .wholesale-cta__title em { font-style: normal; color: var(--orange); }
+    .wholesale-cta__sub { font-size: 1rem; line-height: 1.7; color: var(--text-muted); max-width: 500px; }
+    .wholesale-cta__pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .wc-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--brown-700);
+      background: var(--white); border: 1px solid var(--cream-300);
+      padding: 6px 14px; border-radius: 100px;
+    }
+    .wc-pill svg { color: var(--orange); }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+      .coming-inner { grid-template-columns: 1fr; gap: 44px; }
+      .coming-content__sub { max-width: 100%; }
+      .wholesale-cta__inner { grid-template-columns: 1fr; text-align: center; padding: 44px 32px; }
+      .wholesale-cta__pills { justify-content: center; }
+      .stats-banner__grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,.1); border-top: 1px solid rgba(255,255,255,.1); }
+      .stat-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,.1); }
+    }
+    @media (max-width: 600px) {
+      .products-section { padding: 60px 0 56px; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .benefit-card { padding: 24px 16px; }
+      .testimonials-section { padding: 60px 0 56px; }
+      .coming-section { padding: 60px 0; }
+      .wholesale-cta { padding: 56px 0; }
+      .coming-cookies { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
     /* ── Hero ───────────────────────────────────────────── */
     .hero {
       background: linear-gradient(135deg, #1A0E07 0%, #3D2411 55%, #5C3518 100%);
@@ -286,6 +454,283 @@
       <span class="marquee-item"><span class="marquee-dot"></span>Right Chews Foods</span>
     </div>
   </div>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-label">Our Brownies</span>
+        <h2 class="heading-xl">Three Flavors. <em>One Standard.</em></h2>
+        <p class="body-lg" style="margin-top:14px;max-width:500px;margin-inline:auto;">19g of clean whey protein. Zero artificial ingredients. Each brownie is a treat you can actually feel good about.</p>
+      </div>
+      <div class="products-grid">
+
+        <div class="hp-card animate-in" style="transition-delay:0ms;">
+          <div class="hp-card__visual">
+            <img class="hp-card__img" src="images/chocolate-brownie.png" alt="Chocolate Protein Brownie" loading="lazy" />
+            <div class="hp-card__badge">Bestseller</div>
+          </div>
+          <div class="hp-card__body">
+            <div class="hp-card__name">Chocolate Protein Brownie</div>
+            <p class="hp-card__desc">Deep, rich cocoa meets 19g of clean whey protein. Powerful, indulgent, and impossible to put down.</p>
+            <div class="hp-card__macros">
+              <div class="hp-card__macro"><span class="hp-card__macro-val">19g</span><span class="hp-card__macro-key">Protein</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">150</span><span class="hp-card__macro-key">Calories</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">5g</span><span class="hp-card__macro-key">Fat</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">2.5g</span><span class="hp-card__macro-key">Sugar</span></div>
+            </div>
+            <div class="hp-card__bottom">
+              <div class="hp-card__price"><sub>$</sub>3.99</div>
+              <a href="shop.html" class="btn btn-primary btn-sm">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hp-card animate-in" style="transition-delay:80ms;">
+          <div class="hp-card__visual">
+            <img class="hp-card__img" src="images/red-velvet-brownie.png" alt="Red Velvet Protein Brownie" style="object-position:center 75%;" loading="lazy" />
+            <div class="hp-card__badge">Customer Fav</div>
+          </div>
+          <div class="hp-card__body">
+            <div class="hp-card__name">Red Velvet Protein Brownie</div>
+            <p class="hp-card__desc">Velvety texture with hints of vanilla and cocoa. Sophistication with 19g of protein per bite.</p>
+            <div class="hp-card__macros">
+              <div class="hp-card__macro"><span class="hp-card__macro-val">19g</span><span class="hp-card__macro-key">Protein</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">170</span><span class="hp-card__macro-key">Calories</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">3g</span><span class="hp-card__macro-key">Fat</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">2.5g</span><span class="hp-card__macro-key">Sugar</span></div>
+            </div>
+            <div class="hp-card__bottom">
+              <div class="hp-card__price"><sub>$</sub>3.99</div>
+              <a href="shop.html" class="btn btn-primary btn-sm">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hp-card animate-in" style="transition-delay:160ms;">
+          <div class="hp-card__visual">
+            <img class="hp-card__img" src="images/blondie-brownie.png" alt="Blondie Protein Brownie" loading="lazy" />
+            <div class="hp-card__badge">New</div>
+          </div>
+          <div class="hp-card__body">
+            <div class="hp-card__name">Blondie Protein Brownie</div>
+            <p class="hp-card__desc">Buttery caramel notes, golden texture, and 19g of protein. The one everyone keeps coming back for.</p>
+            <div class="hp-card__macros">
+              <div class="hp-card__macro"><span class="hp-card__macro-val">19g</span><span class="hp-card__macro-key">Protein</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">180</span><span class="hp-card__macro-key">Calories</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">6g</span><span class="hp-card__macro-key">Fat</span></div>
+              <div class="hp-card__macro"><span class="hp-card__macro-val">3g</span><span class="hp-card__macro-key">Sugar</span></div>
+            </div>
+            <div class="hp-card__bottom">
+              <div class="hp-card__price"><sub>$</sub>3.99</div>
+              <a href="shop.html" class="btn btn-primary btn-sm">Shop Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <div class="stats-banner">
+    <div class="container">
+      <div class="stats-banner__grid">
+        <div class="stat-item animate-in">
+          <div class="stat-item__val">19<span>g</span></div>
+          <div class="stat-item__key">Protein Per Brownie</div>
+        </div>
+        <div class="stat-item animate-in" style="transition-delay:60ms;">
+          <div class="stat-item__val"><span>0</span></div>
+          <div class="stat-item__key">Artificial Ingredients</div>
+        </div>
+        <div class="stat-item animate-in" style="transition-delay:120ms;">
+          <div class="stat-item__val">3<span>+</span></div>
+          <div class="stat-item__key">Bold Flavors</div>
+        </div>
+        <div class="stat-item animate-in" style="transition-delay:180ms;">
+          <div class="stat-item__val"><span>USA</span></div>
+          <div class="stat-item__key">Family-Made</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-label">Why Right Chews</span>
+        <h2 class="heading-xl">Snacks Built on a <em>Higher Standard.</em></h2>
+        <p class="body-lg" style="margin-top:14px;max-width:520px;margin-inline:auto;">We're a family-owned brand and every product carries our name. That means no shortcuts — ever.</p>
+      </div>
+      <div class="benefits-grid">
+
+        <div class="benefit-card animate-in" style="transition-delay:0ms;">
+          <div class="benefit-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="benefit-card__title">Clean Ingredients</div>
+          <p class="benefit-card__text">Every ingredient earns its place. No fillers, no artificial sweeteners, no junk — just real food with real protein.</p>
+        </div>
+
+        <div class="benefit-card animate-in" style="transition-delay:60ms;">
+          <div class="benefit-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="benefit-card__title">19g Whey Protein</div>
+          <p class="benefit-card__text">Premium whey protein in every brownie. Fuel your workouts, hit your macros, and still enjoy the snack you love.</p>
+        </div>
+
+        <div class="benefit-card animate-in" style="transition-delay:120ms;">
+          <div class="benefit-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="benefit-card__title">Family-Owned</div>
+          <p class="benefit-card__text">Born in Coral Springs, FL — built by a family that puts quality first. We wouldn't sell anything we wouldn't eat ourselves.</p>
+        </div>
+
+        <div class="benefit-card animate-in" style="transition-delay:180ms;">
+          <div class="benefit-card__icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </div>
+          <div class="benefit-card__title">Made in the USA</div>
+          <p class="benefit-card__text">Produced domestically to the standards we demand. Consistent quality you can count on with every single order.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-label">What People Are Saying</span>
+        <h2 class="heading-xl">From <em>Gyms</em> to Daily Snackers.</h2>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="tcard animate-in" style="transition-delay:0ms;">
+          <div class="tcard__stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="tcard__quote">"Best protein snack I've ever carried in my gym. My members ask for it by name now — we can't keep them on the shelf."</p>
+          <div class="tcard__author">
+            <div class="tcard__avatar">M</div>
+            <div>
+              <div class="tcard__name">Marcus T.</div>
+              <div class="tcard__role">CrossFit Gym Owner, Orlando FL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard animate-in" style="transition-delay:80ms;">
+          <div class="tcard__stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="tcard__quote">"Finally a protein brownie that actually tastes like a brownie. My clients love it and the macros make it easy to recommend."</p>
+          <div class="tcard__author">
+            <div class="tcard__avatar">S</div>
+            <div>
+              <div class="tcard__name">Sarah K.</div>
+              <div class="tcard__role">Registered Dietitian</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard animate-in" style="transition-delay:160ms;">
+          <div class="tcard__stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="tcard__quote">"Put these on our shelves as a test and sold out in two weeks. We've been reordering every month since. Strong margins too."</p>
+          <div class="tcard__author">
+            <div class="tcard__avatar">J</div>
+            <div>
+              <div class="tcard__name">James M.</div>
+              <div class="tcard__role">Supplement Store Owner</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon — Cookies -->
+  <section class="coming-section">
+    <div class="container">
+      <div class="coming-inner">
+
+        <div class="coming-content animate-in">
+          <div class="coming-content__eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Coming Soon
+          </div>
+          <h2 class="coming-content__title">Protein Cookies<br />Are <em>Next.</em></h2>
+          <p class="coming-content__sub">We're applying the same Right Chews standard to a brand-new product line. Four flavors. Same clean protein. Same uncompromising taste.</p>
+          <a href="shop.html" class="btn btn-gold">Notify Me When Available</a>
+        </div>
+
+        <div class="coming-cookies animate-in" style="transition-delay:100ms;">
+          <div class="coming-cookie">
+            <div class="coming-cookie__icon">🍪</div>
+            <div>
+              <div class="coming-cookie__name">Chocolate Chip Cookie</div>
+              <div class="coming-cookie__tag">Coming Soon</div>
+            </div>
+          </div>
+          <div class="coming-cookie">
+            <div class="coming-cookie__icon">🍪</div>
+            <div>
+              <div class="coming-cookie__name">Red Velvet Cookie</div>
+              <div class="coming-cookie__tag">Coming Soon</div>
+            </div>
+          </div>
+          <div class="coming-cookie">
+            <div class="coming-cookie__icon">🍪</div>
+            <div>
+              <div class="coming-cookie__name">Blondie Cookie</div>
+              <div class="coming-cookie__tag">Coming Soon</div>
+            </div>
+          </div>
+          <div class="coming-cookie">
+            <div class="coming-cookie__icon">🍪</div>
+            <div>
+              <div class="coming-cookie__name">Confetti Cookie</div>
+              <div class="coming-cookie__tag">Coming Soon</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale CTA -->
+  <section class="wholesale-cta">
+    <div class="container">
+      <div class="wholesale-cta__inner animate-in">
+        <div>
+          <span class="section-label">For Retailers &amp; Gyms</span>
+          <h2 class="wholesale-cta__title">Stock Right Chews<br />at Your <em>Location.</em></h2>
+          <p class="wholesale-cta__sub">We work with gyms, supplement stores, health food retailers, and more. Apply for a wholesale account and get access to competitive pricing on our full product line.</p>
+          <div class="wholesale-cta__pills">
+            <span class="wc-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+              Competitive Wholesale Pricing
+            </span>
+            <span class="wc-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+              No Shopify Plus Required
+            </span>
+            <span class="wc-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
+              Fast Fulfillment
+            </span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+          <a href="wholesale.html" class="btn btn-primary" style="white-space:nowrap;">Apply for Wholesale →</a>
+          <a href="contact.html" class="btn btn-secondary" style="white-space:nowrap;">Contact Us First</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer class="rc-footer">
